@@ -7,30 +7,30 @@ interface FloatingHeart {
   x: number;
   y: number;
   size: number;
-  delay: number;
+  duration: number;
   rotation: number;
+  drift: number;
+  opacity: number;
 }
 
 export default function HeartBalloonPage() {
   const [hearts, setHearts] = useState<FloatingHeart[]>([]);
   const [clickCount, setClickCount] = useState(0);
 
-  const spawnHearts = (event: React.MouseEvent<HTMLButtonElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    const x = event.clientX - rect.left;
-    const y = event.clientY - rect.top;
-
-    const heartsToSpawn = Math.min(5 + Math.floor(clickCount / 5), 15);
+  const spawnHearts = () => {
+    const heartsToSpawn = Math.min(8 + Math.floor(clickCount / 3), 20);
     const newHearts: FloatingHeart[] = [];
 
     for (let i = 0; i < heartsToSpawn; i++) {
       newHearts.push({
-        id: Date.now() + i,
-        x: x + (Math.random() - 0.5) * 100,
-        y: y + (Math.random() - 0.5) * 50,
-        size: 20 + Math.random() * 40,
-        delay: Math.random() * 0.5,
+        id: Date.now() + Math.random() * 10000,
+        x: Math.random() * window.innerWidth,
+        y: window.innerHeight + 50,
+        size: 24 + Math.random() * 48,
+        duration: 3 + Math.random() * 3,
         rotation: Math.random() * 360,
+        drift: (Math.random() - 0.5) * 200,
+        opacity: 0.6 + Math.random() * 0.4,
       });
     }
 
@@ -39,7 +39,7 @@ export default function HeartBalloonPage() {
 
     setTimeout(() => {
       setHearts(prev => prev.filter(h => !newHearts.find(nh => nh.id === h.id)));
-    }, 4000);
+    }, 6000);
   };
 
   return (
@@ -48,11 +48,13 @@ export default function HeartBalloonPage() {
         {hearts.map((heart) => (
           <div
             key={heart.id}
-            className="absolute animate-heart-float"
+            className="absolute transition-transform"
             style={{
               left: heart.x,
-              top: heart.y,
-              animationDelay: `${heart.delay}s`,
+              bottom: -50,
+              animation: `floatUp ${heart.duration}s ease-out forwards`,
+              opacity: heart.opacity,
+              ['--drift' as any]: `${heart.drift}px`,
             }}
           >
             <Heart
@@ -61,11 +63,28 @@ export default function HeartBalloonPage() {
                 width: heart.size,
                 height: heart.size,
                 transform: `rotate(${heart.rotation}deg)`,
+                filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.1))',
               }}
             />
           </div>
         ))}
       </div>
+
+      <style>{`
+        @keyframes floatUp {
+          0% {
+            transform: translateY(0) translateX(0) scale(0.3);
+            opacity: 0;
+          }
+          10% {
+            opacity: 1;
+          }
+          100% {
+            transform: translateY(-${window.innerHeight + 100}px) translateX(var(--drift, 0px)) scale(1);
+            opacity: 0;
+          }
+        }
+      `}</style>
 
       <div className="text-center z-10 relative">
         <h2 className="font-serif text-4xl md:text-5xl font-bold text-foreground mb-6" data-testid="text-hearts-heading">
