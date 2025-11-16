@@ -43,8 +43,8 @@
   --chart-3: 350 68% 45%;
   --chart-4: 330 72% 50%;
   --chart-5: 345 78% 46%;
-  --font-sans: Open Sans, sans-serif;
-  --font-serif: Georgia, serif;
+  --font-sans: Poppins, sans-serif;
+  --font-serif: Playfair Display, serif;
   --font-mono: Menlo, monospace;
   --radius: .5rem;
   --shadow-2xs: 0px 2px 0px 0px hsl(340 82% 48% / 0.00);
