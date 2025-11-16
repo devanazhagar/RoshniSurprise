@@ -1,4 +1,4 @@
-import { Heart, Gamepad2, Calendar, Sparkles, Camera } from "lucide-react";
+import { Heart, Gamepad2, Calendar, Sparkles, Camera, Video } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function Navigation() {
@@ -33,6 +33,15 @@ export default function Navigation() {
             >
               <Camera className="w-4 h-4 mr-2" />
               Memories
+            </Button>
+            <Button 
+              variant="ghost" 
+              size="sm"
+              onClick={() => scrollToSection("video")}
+              data-testid="nav-button-video"
+            >
+              <Video className="w-4 h-4 mr-2" />
+              Video
             </Button>
             <Button 
               variant="ghost" 
