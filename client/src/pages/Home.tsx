@@ -1,6 +1,7 @@
 import Navigation from "@/components/Navigation";
 import HeroSection from "@/components/HeroSection";
 import LoveLetterSection from "@/components/LoveLetterSection";
+import PhotoGallery from "@/components/PhotoGallery";
 import GamesSection from "@/components/GamesSection";
 import DatePlansSection from "@/components/DatePlansSection";
 import HeartBalloonPage from "@/components/HeartBalloonPage";
@@ -12,6 +13,7 @@ export default function Home() {
       <main>
         <HeroSection />
         <LoveLetterSection />
+        <PhotoGallery />
         <GamesSection />
         <DatePlansSection />
         <HeartBalloonPage />
